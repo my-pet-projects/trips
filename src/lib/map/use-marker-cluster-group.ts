@@ -1,11 +1,17 @@
+/// <reference types="leaflet.markercluster" />
+
 "use client";
 
 import L from "leaflet";
-import "leaflet.markercluster";
-import "leaflet.markercluster/dist/MarkerCluster.css";
+import { MarkerClusterGroup as MarkerClusterGroupV2 } from "leaflet.markercluster";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 import { createTaggedClusterIcon } from "./cluster-icon";
+
+// v2's bundled declarations target Leaflet 2. This app uses Leaflet 1.9,
+// which the plugin also supports, with @types/leaflet.markercluster.
+const MarkerClusterGroup =
+  MarkerClusterGroupV2 as unknown as typeof L.MarkerClusterGroup;
 
 export type MarkerClusterGroupHandle = {
   clusterRef: RefObject<L.MarkerClusterGroup | null>;
@@ -32,7 +38,7 @@ export function useMarkerClusterGroup(
       return;
     }
 
-    const group = L.markerClusterGroup({
+    const group = new MarkerClusterGroup({
       iconCreateFunction: createTaggedClusterIcon,
       maxClusterRadius: 40,
       spiderfyOnMaxZoom: true,
