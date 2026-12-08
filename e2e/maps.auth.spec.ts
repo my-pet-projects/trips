@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { setupClerkTestingToken } from "@clerk/testing/playwright";
 
 import { assertClerkAuthEnv, clerkAuthFile } from "./clerk-auth";
+import { isVisibleWithin } from "./helpers";
 import {
   clickFirstMapTarget,
   desktopFilterBar,
@@ -9,9 +11,15 @@ import {
   waitForLeafletMap,
 } from "./maps.helpers";
 
-assertClerkAuthEnv();
-
 test.use({ storageState: clerkAuthFile });
+
+test.beforeAll(() => {
+  assertClerkAuthEnv();
+});
+
+test.beforeEach(async ({ page }) => {
+  await setupClerkTestingToken({ page });
+});
 
 test.describe("Raw triage map", () => {
   test.setTimeout(120000);
@@ -66,9 +74,7 @@ test.describe("Itinerary viewer map", () => {
     await page.waitForLoadState("domcontentloaded");
 
     const viewLink = page.locator('a[href*="/view"]').first();
-    const hasTrips = await viewLink
-      .isVisible({ timeout: 15000 })
-      .catch(() => false);
+    const hasTrips = await isVisibleWithin(viewLink);
     if (!hasTrips) {
       test.skip(true, "No trips available in the database");
       return;
@@ -92,9 +98,7 @@ test.describe("Itinerary viewer map", () => {
     await page.waitForLoadState("domcontentloaded");
 
     const viewLink = page.locator('a[href*="/view"]').first();
-    const hasTrips = await viewLink
-      .isVisible({ timeout: 15000 })
-      .catch(() => false);
+    const hasTrips = await isVisibleWithin(viewLink);
     if (!hasTrips) {
       test.skip(true, "No trips available in the database");
       return;
@@ -110,9 +114,7 @@ test.describe("Itinerary viewer map", () => {
     await waitForLeafletMap(page);
 
     const timeline = page.getByTestId("itinerary-flexible-timeline");
-    const hasPlans = await timeline
-      .isVisible({ timeout: 15000 })
-      .catch(() => false);
+    const hasPlans = await isVisibleWithin(timeline);
     if (!hasPlans) {
       test.skip(true, "Trip has no itinerary plans");
       return;
@@ -128,9 +130,7 @@ test.describe("Itinerary viewer map", () => {
     await page.waitForLoadState("domcontentloaded");
 
     const viewLink = page.locator('a[href*="/view"]').first();
-    const hasTrips = await viewLink
-      .isVisible({ timeout: 15000 })
-      .catch(() => false);
+    const hasTrips = await isVisibleWithin(viewLink);
     if (!hasTrips) {
       test.skip(true, "No trips available in the database");
       return;
