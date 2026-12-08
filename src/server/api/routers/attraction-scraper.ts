@@ -181,22 +181,33 @@ const parseOpenariumSiteContent = async (
   };
 };
 
-const fetchWithTimeout = async (
+async function fetchWithTimeout(
   url: string,
   options: { timeout: number; headers: Record<string, string> },
-): Promise<string> => {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), options.timeout);
+): Promise<string> {
+  const signal = AbortSignal.timeout(options.timeout);
   try {
-    const res = await fetch(url, {
-      signal: controller.signal,
+    const response = await fetch(url, {
+      signal,
       headers: options.headers,
     });
-    return res.text();
-  } finally {
-    clearTimeout(timeoutId);
+    const body = await response.text();
+    if (!response.ok) {
+      throw new Error(
+        `Upstream ${new URL(url).hostname} returned HTTP ${response.status} ${response.statusText}: ${body.slice(0, 500)}`,
+      );
+    }
+    return body;
+  } catch (error) {
+    if (signal.aborted) {
+      throw new Error(
+        `Upstream ${new URL(url).hostname} timed out after ${options.timeout}ms`,
+        { cause: error },
+      );
+    }
+    throw error;
   }
-};
+}
 
 type SiteParser = (html: string) => Promise<ParsedAttraction>;
 
@@ -442,7 +453,7 @@ export const attractionScraperRouter = createTRPCRouter({
           "Wikimedia Commons images and Wikipedia articles found",
         );
 
-        const googleImagesUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${input.nameLocal ?? input.name} ${input.city?.name ?? ""}`).trim()}`;
+        const googleImagesUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${input.nameLocal ?? input.name} ${input.city?.name ?? ""}`.trim())}`;
 
         return { imageUrls, articles, googleImagesUrl };
       } catch (error) {

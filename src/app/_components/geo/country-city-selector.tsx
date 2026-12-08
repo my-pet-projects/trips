@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { api } from "~/trpc/react";
 import type { City, Country } from "~/types";
 import { CityCombobox } from "./city-combobox";
@@ -13,25 +13,29 @@ type CountryCitySelectorProps = {
   showLabels?: boolean;
 };
 
+type LocationSelection = {
+  country: Country | null;
+  city: City | null;
+};
+
 export function CountryCitySelector({
   initialCountry,
   initialCity,
   onChange,
   showLabels = true,
 }: CountryCitySelectorProps) {
-  const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
-  const [selectedCity, setSelectedCity] = useState<City | null>(null);
-  const [citySearchQuery, setCitySearchQuery] = useState("");
-  const [isInitialized, setIsInitialized] = useState(false);
-
-  const initStatus = useRef<"pending" | "loading-city" | "complete">("pending");
-  const onChangeRef = useRef(onChange);
+  const [selection, setSelection] = useState<LocationSelection>();
+  const [citySearchQuery, setCitySearchQuery] = useState(initialCity ?? "");
 
   const {
     data: countries,
     isLoading: isLoadingCountries,
     error: countriesError,
   } = api.geo.getCountries.useQuery();
+
+  const selectedCountry = selection
+    ? selection.country
+    : (countries?.find((country) => country.cca2 === initialCountry) ?? null);
 
   const {
     data: cities,
@@ -46,6 +50,10 @@ export function CountryCitySelector({
       enabled: !!selectedCountry?.cca2,
     },
   );
+
+  const selectedCity = selection
+    ? selection.city
+    : (cities?.find((city) => city.name === initialCity) ?? null);
 
   const countryOptions = useMemo(
     () =>
@@ -76,50 +84,27 @@ export function CountryCitySelector({
     return options;
   }, [cities, selectedCity]);
 
-  // Single consolidated initialization
   useEffect(() => {
-    if (initStatus.current === "complete") return;
+    if (selection || !countries) return;
+    if (selectedCountry && initialCity && !cities) return;
 
-    // Stage 1: Wait for countries
-    if (initStatus.current === "pending") {
-      if (!countries) return;
-      const country = countries.find((c) => c.cca2 === initialCountry);
-      if (country) {
-        setSelectedCountry(country);
-        if (initialCity) {
-          initStatus.current = "loading-city";
-          setCitySearchQuery(initialCity);
-          return; // Wait for cities
-        }
-      }
-      initStatus.current = "complete";
-      setIsInitialized(true);
-      return;
-    }
+    setSelection({ country: selectedCountry, city: selectedCity });
+  }, [
+    selection,
+    countries,
+    cities,
+    selectedCountry,
+    selectedCity,
+    initialCity,
+  ]);
 
-    // Stage 2: Wait for cities (if needed)
-    if (initStatus.current === "loading-city") {
-      if (!cities) return;
-      const city = cities.find((c) => c.name === initialCity);
-      if (city) {
-        setSelectedCity(city);
-      }
-      initStatus.current = "complete";
-      setIsInitialized(true);
-    }
-  }, [countries, cities, initialCountry, initialCity]);
+  const notifyChange = useEffectEvent((next: LocationSelection) => {
+    onChange?.(next.country, next.city);
+  });
 
-  // To keep onChange reference up to date
   useEffect(() => {
-    onChangeRef.current = onChange;
-  }, [onChange]);
-
-  // Notify parent of changes after initialization
-  useEffect(() => {
-    if (!isInitialized) return;
-
-    onChangeRef.current?.(selectedCountry ?? null, selectedCity ?? null);
-  }, [selectedCountry, selectedCity, isInitialized]);
+    if (selection) notifyChange(selection);
+  }, [selection]);
 
   return (
     <div className="flex w-full flex-col gap-6 sm:flex-row sm:gap-4 md:gap-6">
@@ -127,8 +112,7 @@ export function CountryCitySelector({
         <CountryCombobox
           value={selectedCountry}
           onChange={(country) => {
-            setSelectedCountry(country);
-            setSelectedCity(null);
+            setSelection({ country, city: null });
             setCitySearchQuery("");
           }}
           options={countryOptions}
@@ -140,7 +124,9 @@ export function CountryCitySelector({
       <div className="flex-1">
         <CityCombobox
           value={selectedCity}
-          onChange={setSelectedCity}
+          onChange={(city) => {
+            setSelection({ country: selectedCountry, city });
+          }}
           onDebouncedSearchTermChange={setCitySearchQuery}
           countryCode={selectedCountry?.cca2 ?? null}
           options={cityOptions}

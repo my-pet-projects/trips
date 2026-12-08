@@ -20,7 +20,10 @@ test.describe("Attraction Details API", () => {
       `/api/trpc/attractionScraper.fetchAttractionDetails?batch=1&input=${input}`,
     );
 
-    expect(response.ok()).toBeTruthy();
+    expect(
+      response.ok(),
+      `HTTP ${response.status()}: ${(await response.text()).slice(0, 1000)}`,
+    ).toBe(true);
 
     const body = (await response.json()) as {
       result?: { data?: { json?: unknown } };
@@ -50,7 +53,10 @@ test.describe("Attraction Details API", () => {
       `/api/trpc/attractionScraper.fetchAttractionDetails?batch=1&input=${input}`,
     );
 
-    expect(response.ok()).toBeTruthy();
+    expect(
+      response.ok(),
+      `HTTP ${response.status()}: ${(await response.text()).slice(0, 1000)}`,
+    ).toBe(true);
 
     const body = (await response.json()) as {
       result?: { data?: { json?: unknown } };
@@ -78,7 +84,10 @@ test.describe("Attraction Details API", () => {
       `/api/trpc/attractionScraper.fetchAttractionDetails?batch=1&input=${input}`,
     );
 
-    expect(response.ok()).toBeTruthy();
+    expect(
+      response.ok(),
+      `HTTP ${response.status()}: ${(await response.text()).slice(0, 1000)}`,
+    ).toBe(true);
 
     const body = (await response.json()) as {
       result?: { data?: { json?: unknown } };
