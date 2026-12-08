@@ -32,7 +32,11 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: [/global\.setup\.ts/, /.*\.auth\.spec\.ts/],
+      testIgnore: [
+        /global\.setup\.ts/,
+        /.*\.auth\.spec\.ts/,
+        /.*\.live\.spec\.ts/,
+      ],
     },
     {
       name: "chromium-authenticated",
@@ -40,6 +44,15 @@ export default defineConfig({
       testMatch: /.*\.auth\.spec\.ts/,
       dependencies: ["setup"],
     },
+    ...(process.env.PLAYWRIGHT_LIVE_TESTS === "1"
+      ? [
+          {
+            name: "chromium-live",
+            use: { ...devices["Desktop Chrome"] },
+            testMatch: /.*\.live\.spec\.ts/,
+          },
+        ]
+      : []),
   ],
   ...(process.env.PLAYWRIGHT_BASE_URL
     ? {}

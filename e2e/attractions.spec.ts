@@ -73,7 +73,9 @@ test.describe("Attractions URL State Persistence", () => {
 
     await clickEditOnFirstRow(page);
 
-    await expect(page.locator('text="Edit Attraction"')).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Edit Attraction", exact: true }),
+    ).toBeVisible();
 
     const backButton = page.locator('[data-testid="navbar-back-button"]');
     await backButton.click();
@@ -90,7 +92,9 @@ test.describe("Attractions URL State Persistence", () => {
 
     await clickEditOnFirstRow(page);
 
-    await expect(page.locator('text="Edit Attraction"')).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Edit Attraction", exact: true }),
+    ).toBeVisible();
 
     await page.click('button:has-text("Cancel")');
 
@@ -104,7 +108,8 @@ test.describe("Attractions URL State Persistence", () => {
     await page.goto("/attractions?country=FR&city=Paris");
     await expect(page.locator(ATTRACTIONS_TABLE)).toBeVisible();
 
-    await waitForCountrySelectReady(page);
+    const countryInput = await waitForCountrySelectReady(page);
+    await expect(countryInput).toHaveValue("France");
 
     const clearButton = page
       .locator('[data-testid="country-select-container"]')
@@ -113,13 +118,18 @@ test.describe("Attractions URL State Persistence", () => {
 
     await expect(clearButton).toBeVisible();
     await clearButton.click();
+    await expect(countryInput).toHaveValue("");
+    await expect(
+      page.getByRole("combobox", { name: "City", exact: true }),
+    ).toBeDisabled();
 
-    await expect(async () => {
-      expect(page.url()).not.toContain("country=");
-      expect(page.url()).not.toContain("city=");
-    }).toPass({ timeout: 15000 });
-
-    expect(page.url()).not.toContain("country=");
+    await expect(page).toHaveURL(
+      (url) =>
+        url.pathname === "/attractions" &&
+        !url.searchParams.has("country") &&
+        !url.searchParams.has("city"),
+      { timeout: 15000 },
+    );
   });
 
   test("selecting a different country updates URL", async ({ page }) => {
@@ -181,7 +191,9 @@ test.describe("Attractions Navigation Flow", () => {
     }
 
     await clickEditOnFirstRow(page);
-    await expect(page.locator('text="Edit Attraction"')).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Edit Attraction", exact: true }),
+    ).toBeVisible();
 
     const backButton = page.locator('[data-testid="navbar-back-button"]');
     await backButton.click();
