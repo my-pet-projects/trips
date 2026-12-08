@@ -1,9 +1,33 @@
 import { expect, test } from "@playwright/test";
 
+import { waitForCountrySelectReady } from "./attractions.helpers";
 import { isVisibleWithin } from "./helpers";
 import { clickFirstMapTarget, waitForMapTargets } from "./maps.helpers";
 
 test.describe("E2E helpers", () => {
+  test("waits for the country input when the trigger is also a combobox", async ({
+    page,
+  }) => {
+    await page.setContent(`
+      <div data-testid="country-select-container">
+        <input disabled role="combobox" aria-label="Country" />
+        <button disabled role="combobox" aria-label="Open options">Open</button>
+      </div>
+    `);
+    await page.evaluate(() => {
+      setTimeout(() => {
+        document.querySelector("input")!.disabled = false;
+      }, 100);
+    });
+
+    const countryInput = await waitForCountrySelectReady(page);
+    await countryInput.fill("Italy");
+    await expect(countryInput).toHaveValue("Italy");
+    await expect(
+      page.getByRole("combobox", { name: "Open options" }),
+    ).toBeDisabled();
+  });
+
   test("waits for optional content instead of checking it immediately", async ({
     page,
   }) => {

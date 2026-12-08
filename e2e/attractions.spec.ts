@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitForCountrySelectReady } from "./attractions.helpers";
 import { isVisibleWithin } from "./helpers";
 
 const ATTRACTIONS_TABLE = '[data-testid="attractions-table"]';
@@ -7,21 +8,6 @@ const COUNTRY_CODES: Record<string, string> = {
   France: "FR",
   Italy: "IT",
 };
-
-/**
- * Helper to wait for the country select to be enabled (data loaded from server)
- * Comboboxes are client-side rendered and load after the table is populated
- */
-async function waitForCountrySelectReady(page: Page) {
-  const container = page.locator('[data-testid="country-select-container"]');
-  await expect(container).toBeVisible({ timeout: 15000 });
-
-  const combobox = container.getByRole("combobox");
-
-  await expect(combobox).toBeEnabled({ timeout: 30000 });
-
-  return combobox;
-}
 
 async function waitForCountryInUrl(page: Page, countryCode: string) {
   await expect
