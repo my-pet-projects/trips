@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { isVisibleWithin } from "./helpers";
 
 const ATTRACTIONS_TABLE = '[data-testid="attractions-table"]';
 
@@ -17,9 +18,7 @@ async function waitForCountrySelectReady(page: Page) {
 
   const combobox = container.getByRole("combobox");
 
-  await expect(async () => {
-    await expect(combobox).not.toBeDisabled();
-  }).toPass({ timeout: 30000, intervals: [500, 1000, 2000] });
+  await expect(combobox).toBeEnabled({ timeout: 30000 });
 
   return combobox;
 }
@@ -35,7 +34,7 @@ async function waitForCountryInUrl(page: Page, countryCode: string) {
  */
 async function selectCountry(page: Page, countryName: string) {
   const combobox = await waitForCountrySelectReady(page);
-  await combobox.click();
+  await combobox.fill(countryName);
   await page.getByRole("option", { name: countryName }).click();
 
   const countryCode = COUNTRY_CODES[countryName];
@@ -116,7 +115,7 @@ test.describe("Attractions URL State Persistence", () => {
   test("clearing country filter updates URL and removes city", async ({
     page,
   }) => {
-    await page.goto("/attractions?country=FR");
+    await page.goto("/attractions?country=FR&city=Paris");
     await expect(page.locator(ATTRACTIONS_TABLE)).toBeVisible();
 
     await waitForCountrySelectReady(page);
@@ -126,18 +125,12 @@ test.describe("Attractions URL State Persistence", () => {
       .locator('[data-slot="combobox-clear"]')
       .first();
 
-    const isVisible = await clearButton
-      .isVisible({ timeout: 5000 })
-      .catch(() => false);
-    if (!isVisible) {
-      console.log("Clear button not visible, skipping test");
-      return;
-    }
-
+    await expect(clearButton).toBeVisible();
     await clearButton.click();
 
     await expect(async () => {
       expect(page.url()).not.toContain("country=");
+      expect(page.url()).not.toContain("city=");
     }).toPass({ timeout: 15000 });
 
     expect(page.url()).not.toContain("country=");
@@ -156,17 +149,14 @@ test.describe("Attractions URL State Persistence", () => {
     await page.goto("/attractions");
     await expect(page.locator(ATTRACTIONS_TABLE)).toBeVisible();
 
-    const page2Button = page.locator('button:has-text("2")').first();
+    const page2Button = page.getByRole("button", { name: "2", exact: true });
 
-    if (await page2Button.isVisible()) {
-      await page2Button.click();
-
-      await expect
-        .poll(() => page.url(), { timeout: 10000 })
-        .toContain("page=2");
-
-      expect(page.url()).toContain("page=2");
-    }
+    test.skip(
+      !(await isVisibleWithin(page2Button)),
+      "Not enough attractions for a second page",
+    );
+    await page2Button.click();
+    await expect(page).toHaveURL(/page=2(?:&|$)/);
   });
 
   test("changing filters updates URL correctly", async ({ page }) => {
@@ -188,15 +178,15 @@ test.describe("Attractions Navigation Flow", () => {
   }) => {
     await page.goto("/");
 
-    await page.getByRole("button", { name: "Attractions" }).click();
+    await page
+      .getByRole("link", { name: "View Attractions", exact: true })
+      .click();
     await expect(page.locator(ATTRACTIONS_TABLE)).toBeVisible();
 
     await selectCountry(page, "France");
 
-    const page2Button = page.locator('button:has-text("2")').first();
-    const hasPage2 = await page2Button
-      .isVisible({ timeout: 2000 })
-      .catch(() => false);
+    const page2Button = page.getByRole("button", { name: "2", exact: true });
+    const hasPage2 = await isVisibleWithin(page2Button, 2000);
     if (hasPage2) {
       await page2Button.click();
       await expect

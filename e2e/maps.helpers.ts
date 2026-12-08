@@ -2,8 +2,8 @@ import { expect, type Page } from "@playwright/test";
 
 export const LEAFLET_CONTAINER = ".leaflet-container";
 export const LEAFLET_CIRCLE_MARKER =
-  ".leaflet-marker-pane .leaflet-marker-icon:not(.marker-cluster)";
-export const MARKER_CLUSTER = ".marker-cluster";
+  ".leaflet-marker-pane .leaflet-marker-icon.custom-marker";
+export const MARKER_CLUSTER = ".leaflet-marker-pane .marker-cluster";
 
 export async function waitForLeafletMap(page: Page) {
   await expect(page.locator(LEAFLET_CONTAINER)).toBeVisible({ timeout: 45000 });
@@ -14,36 +14,28 @@ export function desktopFilterBar(page: Page) {
 }
 
 export async function clickFirstMapTarget(page: Page) {
-  const zoomIn = page.locator(".leaflet-control-zoom-in");
+  const marker = page.locator(`${LEAFLET_CIRCLE_MARKER}:visible`).first();
+  const cluster = page.locator(`${MARKER_CLUSTER}:visible`).first();
 
-  for (let i = 0; i < 15; i++) {
-    const marker = page.locator(LEAFLET_CIRCLE_MARKER).first();
-    if (await marker.isVisible().catch(() => false)) {
-      await marker.dispatchEvent("click");
-      return;
-    }
+  // Expand a cluster at its own location, not at the map's center. Retry
+  // after zoom/spiderfy animations until an attraction marker is available.
+  await expect(async () => {
+    if (await marker.isVisible()) return;
+    if (await cluster.isVisible()) await cluster.dispatchEvent("click");
+    expect(await marker.isVisible()).toBe(true);
+  }).toPass({ timeout: 30000, intervals: [500, 1000] });
 
-    if (await zoomIn.isEnabled().catch(() => false)) {
-      await zoomIn.click();
-      await page.waitForTimeout(250);
-    }
-  }
-
-  const cluster = page.locator(MARKER_CLUSTER).first();
-  if (await cluster.isVisible().catch(() => false)) {
-    await cluster.dispatchEvent("click");
-    await page.waitForTimeout(750);
-  }
-
-  const marker = page.locator(LEAFLET_CIRCLE_MARKER).first();
-  await expect(marker).toBeVisible({ timeout: 15000 });
   await marker.dispatchEvent("click");
 }
 
 export async function waitForMapTargets(page: Page) {
   await expect(async () => {
-    const markerCount = await page.locator(LEAFLET_CIRCLE_MARKER).count();
-    const clusterCount = await page.locator(MARKER_CLUSTER).count();
+    const markerCount = await page
+      .locator(`${LEAFLET_CIRCLE_MARKER}:visible`)
+      .count();
+    const clusterCount = await page
+      .locator(`${MARKER_CLUSTER}:visible`)
+      .count();
     expect(markerCount + clusterCount).toBeGreaterThan(0);
   }).toPass({ timeout: 45000 });
 }
