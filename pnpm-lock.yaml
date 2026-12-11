@@ -190,7 +190,7 @@ importers:
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@clerk/nextjs':
         specifier: ^7.0.0
-        version: 7.12.3(next@16.5.1(@babel/core@7.29.17)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 7.12.4(next@16.5.1(@babel/core@7.29.17)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hookform/resolvers':
         specifier: ^7.0.0
         version: 7.0.12(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
@@ -275,7 +275,7 @@ importers:
     devDependencies:
       '@clerk/testing':
         specifier: ^2.2.2
-        version: 2.3.15(@playwright/test@1.65.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.3.16(@playwright/test@1.65.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@eslint/eslintrc':
         specifier: ^3.3.1
         version: 3.3.7
@@ -521,19 +521,19 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@clerk/backend@3.36.2':
-    resolution: {integrity: sha512-U8HLvzyRc24ZjNKMBemdxthLptF2dvuYWsMh4GcWXvJ7AQ50jkeU2jsTrkm8bogACpyrQxNZGuAASk5J4mVPXg==}
+  '@clerk/backend@3.38.0':
+    resolution: {integrity: sha512-8+eapF94g9n1O+cC2i5bZNQ6lBnfixTpwq5xQzMSfG1jA7g/TyIUJClpzPpWBP9PxEOvIfXmYZ/OvKGPQPURYw==}
     engines: {node: '>=20.9.0'}
 
-  '@clerk/mosaic@0.17.0':
-    resolution: {integrity: sha512-cvGPDiG9hVuMwhdh5WAoMc1VxIvnsCIOMf9qDsUBoLxFPYTGiVViIwi+uolGEDkKcA8E7OzAMlZev1h/FqjEkw==}
+  '@clerk/mosaic@0.18.0':
+    resolution: {integrity: sha512-txBdNVYeMoHiO13XLpZz1DzhyuW2wPa0z1vPoRmrpTi1bi/4RLaFddaJ/e2tYw0MiAAiZTWPy7PvhbchtjL8Mg==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
       react-dom: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
 
-  '@clerk/nextjs@7.12.3':
-    resolution: {integrity: sha512-s7ifnVoCsvkDYcox/hrPFqFl3RNvIY1PqlsPGTz343ejGWcyM06V4c3apRpgR1PIGxepPH4088SCG74oW3C00g==}
+  '@clerk/nextjs@7.12.4':
+    resolution: {integrity: sha512-4vDMxOVSSR1iSSb6YwI+R6vp2gLpA+IyujhKMHoSJ0vg1XiGahDnHprbR7MEQLhei6TVxr8FbYY4P9Mf0PKOow==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       next: ^15.2.8 || ^15.3.8 || ^15.4.10 || ^15.5.9 || ^15.6.0-0 || ^16.0.10 || ^16.1.0-0
@@ -559,8 +559,20 @@ packages:
       react-dom:
         optional: true
 
-  '@clerk/testing@2.3.15':
-    resolution: {integrity: sha512-+6ZmU0h9b5xX3jJIMyhxmKIxGDg7hZPLVKi4ZzUjOO4nXXv51HppcxZh2h/VmSHT3S4yoe4w+XQ9MyiIQ1+pcw==}
+  '@clerk/shared@4.53.1':
+    resolution: {integrity: sha512-Ygb+rpPdJTSeg3ezGJTD8rOZ4S/xT73L7Nm+GF5I9f5JQRN6XDfGsp/ElVbFFkA8LAZhc/3/s86E+9q2odD14A==}
+    engines: {node: '>=20.9.0'}
+    peerDependencies:
+      react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
+      react-dom: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
+
+  '@clerk/testing@2.3.16':
+    resolution: {integrity: sha512-LRwgbbb8jt00+/LMKhaWQmQQ/cEOBm53lJOb2uPGDNfXd1zyNXSHoO72DMoSyJzbgkaNK5kcGGoGnKMsZZkWWA==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       '@playwright/test': ^1
@@ -1859,9 +1871,6 @@ packages:
 
   '@tailwindcss/postcss@4.3.5':
     resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
-
-  '@tanstack/query-core@5.108.6':
-    resolution: {integrity: sha512-HvF8gQzWHTd3rSQcY/0wa11qeeCXSd5AOiqzJGiE6tSnA81Y61/aEgt9j94FcBPscMNof+ViDnWPBCOOrxW2fw==}
 
   '@tanstack/query-core@5.108.7':
     resolution: {integrity: sha512-xtKF9iDnfshAv9PCytGLAjt7CmZASPhDLa+7CacrrvvAo4ZEMyIlYxM0hcXHsWjoMzbLuPlqcgungQibpaDsyA==}
@@ -5044,25 +5053,25 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@clerk/backend@3.36.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/backend@3.38.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/shared': 4.53.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.53.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       standardwebhooks: 1.4.2
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@clerk/mosaic@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/mosaic@0.18.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@clerk/shared': 4.53.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@clerk/nextjs@7.12.3(next@16.5.1(@babel/core@7.29.17)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/nextjs@7.12.4(next@16.5.1(@babel/core@7.29.17)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/backend': 3.36.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@clerk/mosaic': 0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/backend': 3.38.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/mosaic': 0.18.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@clerk/react': 6.20.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@clerk/shared': 4.53.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next: 16.5.1(@babel/core@7.29.17)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5078,7 +5087,7 @@ snapshots:
 
   '@clerk/shared@4.53.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.108.6
+      '@tanstack/query-core': 5.108.7
       dequal: 2.0.3
       glob-to-regexp: 0.4.1
       js-cookie: 3.0.8
@@ -5086,9 +5095,19 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@clerk/testing@2.3.15(@playwright/test@1.65.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/shared@4.53.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/backend': 3.36.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/query-core': 5.108.7
+      dequal: 2.0.3
+      glob-to-regexp: 0.4.1
+      js-cookie: 3.0.8
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  '@clerk/testing@2.3.16(@playwright/test@1.65.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@clerk/backend': 3.38.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@clerk/shared': 4.53.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       dotenv: 17.2.2
     optionalDependencies:
@@ -5935,8 +5954,6 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       postcss: 8.5.34
       tailwindcss: 4.3.5
-
-  '@tanstack/query-core@5.108.6': {}
 
   '@tanstack/query-core@5.108.7': {}
 
