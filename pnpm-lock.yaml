@@ -193,7 +193,7 @@ importers:
         version: 7.15.1(next@16.5.2(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hookform/resolvers':
         specifier: ^7.0.0
-        version: 7.0.20(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
+        version: 7.0.21(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
       '@libsql/client':
         specifier: ^0.18.0
         version: 0.18.0
@@ -235,7 +235,7 @@ importers:
         version: 2.0.0(leaflet@1.9.4)
       lucide-react:
         specifier: ^1.0.0
-        version: 1.92.0(@types/react@19.3.4)(react@19.3.1)
+        version: 1.93.0(@types/react@19.3.4)(react@19.3.1)
       next:
         specifier: ^16.0.0
         version: 16.5.2(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1113,8 +1113,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@hookform/resolvers@7.0.20':
-    resolution: {integrity: sha512-G2Kq9VE5prf/d+Djo3Y+bHboieQtGYXRM+hKveegG3y5ZaOi54zvFxoNl+qKlLM/ikjU9x+oTgg09s7ydURwCg==}
+  '@hookform/resolvers@7.0.21':
+    resolution: {integrity: sha512-QVKkPu7XL1a+OmTy6+83aDB2wKEO2/MZQtsleqImpQ396sGAPGg9TGnM2oz8H7FJhRdHIsMzpMAvZUAV+keWqg==}
     peerDependencies:
       '@standard-schema/spec': ^1.0.0
       '@vinejs/vine': ^2.0.0 || ^3.0.0 || ^4.0.0
@@ -3703,8 +3703,8 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lucide-react@1.92.0:
-    resolution: {integrity: sha512-132BJrvYBJKRNpi7NKbtgc/Lop5ZUIHf4QgbAObkyl3BJm14dozoOuTwxqjOitOqmaPL826wo3705qgeJmbiDQ==}
+  lucide-react@1.93.0:
+    resolution: {integrity: sha512-/G3G0jHhAYLAvx693YoDupWHSZlheTIF66t25dnhxi8vfd2DrT6DcsuF1toZyst6iQLLGDp15Q6PKDb7tdwoyQ==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -5448,7 +5448,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@hookform/resolvers@7.0.20(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
+  '@hookform/resolvers@7.0.21(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
       react-hook-form: 7.93.0(@types/react@19.3.4)(react@19.3.1)
@@ -7817,7 +7817,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-react@1.92.0(@types/react@19.3.4)(react@19.3.1):
+  lucide-react@1.93.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
